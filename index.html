@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SP26 — Spring Lexicon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --parchment: #EDE5D4;
+    --sage: #8A9E7F;
+    --moss: #4A5E40;
+    --dawn: #C4A882;
+    --bark: #6B5744;
+    --mist: #B8C4B0;
+    --pale-sage: #D4DDD0;
+    --ink: #2A2820;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    color: var(--ink);
+    padding: 40px;
+    min-height: 100vh;
+  }
+
+  .header {
+    margin-bottom: 28px;
+  }
+
+  .header-label {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--mist);
+    margin-bottom: 8px;
+  }
+
+  .header-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .header-sub {
+    font-size: 12px;
+    color: var(--dawn);
+    margin-top: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  /* FILTER TABS */
+  .filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .filter-btn {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    border: 1px solid var(--pale-sage);
+    background: var(--cream);
+    color: var(--bark);
+    padding: 7px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover {
+    background: var(--parchment);
+    border-color: var(--dawn);
+    color: var(--moss);
+  }
+
+  .filter-btn.active {
+    background: var(--moss);
+    border-color: var(--moss);
+    color: var(--cream);
+  }
+
+  /* WORD GRID */
+  .word-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--pale-sage);
+  }
+
+  .word-card {
+    background: var(--cream);
+    padding: 22px 24px;
+    cursor: pointer;
+    transition: background 0.15s;
+    position: relative;
+  }
+
+  .word-card:hover {
+    background: var(--parchment);
+  }
+
+  .word-card.selected {
+    background: var(--parchment);
+  }
+
+  .word-card.selected::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--sage);
+  }
+
+  .word-card.hidden {
+    display: none;
+  }
+
+  .word {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-style: italic;
+    color: var(--moss);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .gloss {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dawn);
+  }
+
+  /* DETAIL PANEL */
+  .detail-panel {
+    margin-top: 1px;
+    background: var(--parchment);
+    border-left: 3px solid var(--sage);
+    padding: 28px 32px;
+    display: none;
+  }
+
+  .detail-panel.visible {
+    display: block;
+  }
+
+  .detail-word {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-style: italic;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .detail-body {
+    font-size: 13px;
+    color: var(--bark);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .detail-example {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--moss);
+    border-left: 1px solid var(--mist);
+    padding-left: 16px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .detail-close {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--mist);
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    padding: 0;
+  }
+
+  .detail-close:hover { color: var(--bark); }
+
+  /* NOTE */
+  .footer-note {
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--mist);
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">SP26 · Tone of Voice</div>
+  <div class="header-title">A lexicon for spring</div>
+  <div class="header-sub">Click any word to explore how to use it</div>
+</div>
+
+<div class="filters">
+  <button class="filter-btn active" data-filter="all">All words</button>
+  <button class="filter-btn" data-filter="light">Light &amp; air</button>
+  <button class="filter-btn" data-filter="earth">Earth &amp; growth</button>
+  <button class="filter-btn" data-filter="feeling">Feeling</button>
+  <button class="filter-btn" data-filter="time">Time &amp; movement</button>
+</div>
+
+<div class="word-grid" id="grid"></div>
+<div class="detail-panel" id="detail">
+  <div class="detail-word" id="detail-word"></div>
+  <div class="detail-body" id="detail-body"></div>
+  <div class="detail-example" id="detail-example"></div>
+  <button class="detail-close" id="detail-close">Close ×</button>
+</div>
+
+<div class="footer-note">
+  These are atmosphere, not a checklist — a way of tuning your ear to the season before writing anything.
+</div>
+
+<script>
+  const words = [
+    {
+      word: "hopeful",
+      gloss: "the season's feeling",
+      category: "feeling",
+      body: "The most emotionally loaded word in the set — use it sparingly. It earns its place when the feeling is genuinely there, not as a reflex. Spring is hopeful because things return that we weren't sure would.",
+      example: "\"There is something genuinely hopeful about this time of year. The light changes before anything else does.\""
+    },
+    {
+      word: "light",
+      gloss: "and its shadows",
+      category: "light",
+      body: "Spring light is different from summer light — it's pale, slanted, not yet confident. Write toward that specificity. Light and shadow belong together; one defines the other.",
+      example: "\"The light this week has been doing something we can't quite name — low, hopeful, still learning its own strength.\""
+    },
+    {
+      word: "shadows",
+      gloss: "where light falls",
+      category: "light",
+      body: "Shadows in spring are long and soft. They give the season its depth. A post that only notices the brightness is missing half the picture.",
+      example: "\"Early morning, when the shadows are still longer than the things that cast them.\""
+    },
+    {
+      word: "grounding",
+      gloss: "earth underfoot",
+      category: "earth",
+      body: "An anchor word. Use it when a post risks floating away into prettiness — it brings the reader back to the physical, to soil and root and the smell of the ground after rain.",
+      example: "\"Something grounding about watching the earth wake up before anything is visible above it.\""
+    },
+    {
+      word: "awakening",
+      gloss: "the slow waking",
+      category: "time",
+      body: "More alive than 'beginning' — it implies something that was dormant, not absent. Spring isn't new; it's returning. Use awakening when you want to honour that continuity.",
+      example: "\"Not a beginning, exactly. More an awakening — as if the land remembered what it was.\""
+    },
+    {
+      word: "waking",
+      gloss: "not yet fully risen",
+      category: "time",
+      body: "The quieter, more intimate version of awakening. Works well in the present tense — something that is happening now, mid-process, still becoming.",
+      example: "\"The hedgerow is waking. Slowly, and not yet all at once.\""
+    },
+    {
+      word: "whispers",
+      gloss: "early spring's register",
+      category: "feeling",
+      body: "Early spring doesn't announce itself — it whispers. This word signals that we're paying close attention, tuned to frequencies others might miss. Pairs naturally with 'quiet' and 'waking'.",
+      example: "\"There are whispers of it now — in the air, in the soil, in the way the birds are starting to move.\""
+    },
+    {
+      word: "green",
+      gloss: "the first, tender green",
+      category: "earth",
+      body: "Not all green is the same. Early spring green is pale, almost yellow — nothing like July. Be specific: 'the first green', 'a thin green', 'green at the tips'. The specificity is the point.",
+      example: "\"That particular green — the one that only exists for about a week before it deepens into something more sure of itself.\""
+    },
+    {
+      word: "gentle",
+      gloss: "light, petals, flowers",
+      category: "feeling",
+      body: "Applies to spring's entire register — light, movement, scent, temperature. Not weak; precise. Spring asks us to slow down enough to notice what's gentle about it.",
+      example: "\"A gentle morning. The kind where you find yourself walking slower than you meant to.\""
+    },
+    {
+      word: "buds",
+      gloss: "still closed, almost",
+      category: "earth",
+      body: "The word for the moment before — full of potential but not yet revealed. More interesting than 'blossom' because it holds the tension of anticipation. Something is about to happen.",
+      example: "\"The buds are there. Have been for weeks, actually — we just needed to look.\""
+    },
+    {
+      word: "bloom",
+      gloss: "the moment of opening",
+      category: "earth",
+      body: "Use bloom for the moment of arrival, not the season generally. It's a specific instant — the opening of something that was held closed. Worth saving for when that's precisely what you mean.",
+      example: "\"In full bloom now, and somehow both expected and quietly astonishing.\""
+    },
+    {
+      word: "breeze",
+      gloss: "cool, barely there",
+      category: "light",
+      body: "A spring breeze is not a summer one — it carries cold underneath the warmth. The contrast is the thing. Use breeze when you want to capture that dual quality of the season: inviting and still a little sharp.",
+      example: "\"Warm in the sun, cool in the breeze. The season hasn't made its mind up yet.\""
+    },
+    {
+      word: "showers",
+      gloss: "April's soft arrival",
+      category: "light",
+      body: "Not storms, not rain — showers. Brief, cleansing, the kind that move across quickly and leave the air smelling of earth. There's an old familiarity to April showers that doesn't need explaining.",
+      example: "\"After the showers this afternoon, the garden smelled of something beginning.\""
+    },
+    {
+      word: "new",
+      gloss: "life returning",
+      category: "time",
+      body: "Simple and powerful, but easy to overuse. 'New life' risks cliché — let the specific thing (the bud, the bird, the smell) do the work instead. When you do use 'new', trust it to stand alone.",
+      example: "\"Something new underfoot each morning. The season is generous that way.\""
+    },
+    {
+      word: "refreshing",
+      gloss: "after the long grey",
+      category: "feeling",
+      body: "Spring refreshes because winter was long. The word only means something in contrast — to what came before. Let the relief be implicit rather than stated.",
+      example: "\"There is something deeply refreshing about a morning that doesn't ask anything of you yet.\""
+    },
+    {
+      word: "rich",
+      gloss: "the soil, the dark earth",
+      category: "earth",
+      body: "Rich soil, rich light, rich smell of turned earth. A word that grounds us in the sensory — the dark, dense, productive quality of spring earth. Good for anchoring posts that are visually lush.",
+      example: "\"Rich dark earth after rain — the smell that reminds you what the season is actually made of.\""
+    },
+    {
+      word: "oaken",
+      gloss: "wood, depth, the old trees",
+      category: "earth",
+      body: "Unusual and specific — use it when you want depth and ancientness. Oaks are among the last trees to leaf, which makes them an interesting counterpoint to spring's early arrivals. Oaken suggests something durable underneath the tenderness.",
+      example: "\"The oaks are still holding back. Patient in the way that old things are.\""
+    },
+    {
+      word: "quiet",
+      gloss: "the quiet return",
+      category: "feeling",
+      body: "Spring's arrival is quiet — it doesn't announce. This word does a lot of our tonal work: it signals that we're paying attention, that we value the understated, that we don't need the season to perform for us.",
+      example: "\"The quiet return of it — the way spring comes back without making a fuss.\""
+    }
+  ];
+
+  const grid = document.getElementById('grid');
+  const detail = document.getElementById('detail');
+  const detailWord = document.getElementById('detail-word');
+  const detailBody = document.getElementById('detail-body');
+  const detailExample = document.getElementById('detail-example');
+  const detailClose = document.getElementById('detail-close');
+
+  let selectedWord = null;
+
+  function render(filter) {
+    grid.innerHTML = '';
+    words.forEach((w, i) => {
+      const card = document.createElement('div');
+      card.className = 'word-card' + (filter !== 'all' && w.category !== filter ? ' hidden' : '');
+      card.dataset.index = i;
+      card.innerHTML = `<span class="word">${w.word}</span><span class="gloss">${w.gloss}</span>`;
+      card.addEventListener('click', () => selectWord(i, card));
+      grid.appendChild(card);
+    });
+  }
+
+  function selectWord(index, card) {
+    const w = words[index];
+    if (selectedWord === index) {
+      clearSelection();
+      return;
+    }
+    selectedWord = index;
+    document.querySelectorAll('.word-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    detailWord.textContent = w.word;
+    detailBody.textContent = w.body;
+    detailExample.textContent = w.example;
+    detail.classList.add('visible');
+  }
+
+  function clearSelection() {
+    selectedWord = null;
+    document.querySelectorAll('.word-card').forEach(c => c.classList.remove('selected'));
+    detail.classList.remove('visible');
+  }
+
+  detailClose.addEventListener('click', clearSelection);
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      clearSelection();
+      render(btn.dataset.filter);
+    });
+  });
+
+  render('all');
+</script>
+
+</body>
+</html>
